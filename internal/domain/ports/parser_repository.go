@@ -2,7 +2,6 @@ package ports
 
 import (
 	"rsshub/internal/domain/models"
-	"encoding/xml"
 )
 
 type XMLParser struct {
@@ -18,7 +17,7 @@ func NewXMLParser() *XMLParser {
 }
 
 func (*XMLParser) ParseFeed(data []byte) (*models.RSSFeed, error) {
-	
+
 }
 
 func (*XMLParser) ParseArticles(feed *models.RSSFeed) ([]models.Article, error) {
