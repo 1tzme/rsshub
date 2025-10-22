@@ -7,6 +7,7 @@ import (
 	"io"
 	"net/http"
 	"os"
+
 	"rsshub/internal/domain/ports"
 )
 
@@ -26,6 +27,8 @@ func main() {
 		fmt.Println(err)
 		os.Exit(1)
 	}
+	defer resp.Body.Close()
+
 	data, err := io.ReadAll(resp.Body)
 	if err != nil {
 		fmt.Println(err)
@@ -33,5 +36,11 @@ func main() {
 	}
 	parser := ports.NewXMLParser()
 	feed, err := parser.ParseFeed(data)
+	if err != nil {
+		fmt.Println(err)
+		os.Exit(1)
+	}
+	articles, _ := parser.ParseArticles(feed)
+	fmt.Printf("%+v\n", articles)
 	fmt.Printf("%+v\n", feed)
 }
