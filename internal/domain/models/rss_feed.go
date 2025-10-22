@@ -1,5 +1,7 @@
 package models
 
+// xml parsing models
+
 type RSSFeed struct {
 	Channel struct {
 		Title       string    `xml:"title"`
