@@ -1,10 +1,14 @@
 package models
 
-import "time"
+import (
+	"time"
+
+	uuid "github.com/jackc/pgx/pgtype/ext/gofrs-uuid"
+)
 
 type Article struct {
-	ID          int64
-	FeedID      int64
+	ID          uuid.UUID
+	FeedID      uuid.UUID
 	Title       string
 	Link        string
 	Description string
@@ -14,7 +18,7 @@ type Article struct {
 }
 
 type Feed struct {
-	ID        int64
+	ID        uuid.UUID
 	Name      string
 	URL       string
 	CreatedAt time.Time

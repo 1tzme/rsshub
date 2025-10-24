@@ -8,7 +8,7 @@ import (
 	"log"
 	"net/http"
 	"os"
-	database "rsshub/internal/adapters"
+	conn "rsshub/internal/adapters"
 	"rsshub/internal/domain/ports"
 )
 
@@ -46,10 +46,11 @@ func main() {
 	fmt.Printf("%+v\n", feed)
 
 	//sql connection
-	db, err := database.ConnectPostgres()
+	db, err := conn.ConnectPostgres()
 	if err != nil {
 		log.Fatalf("Couldn't connect to the database: %v", err)
 		return
 	}
+	fmt.Println("Successfully Connected!")
 	defer db.Close()
 }
