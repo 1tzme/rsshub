@@ -4,22 +4,23 @@ import (
 	"encoding/xml"
 	"fmt"
 	"rsshub/internal/domain/models"
+	"rsshub/internal/adapters/inbound"
 	"time"
 )
 
 type XMLParser struct{}
 
 type FeedParser interface {
-	ParseFeed(data []byte) (*models.RSSFeed, error)
-	ParseArticles(feed *models.RSSFeed) ([]models.Article, error)
+	ParseFeed(data []byte) (*inbound.RSSFeed, error)
+	ParseArticles(feed *inbound.RSSFeed) ([]models.Article, error)
 }
 
 func NewXMLParser() *XMLParser {
 	return &XMLParser{}
 }
 
-func (*XMLParser) ParseFeed(data []byte) (*models.RSSFeed, error) {
-	var rssFeed models.RSSFeed
+func (*XMLParser) ParseFeed(data []byte) (*inbound.RSSFeed, error) {
+	var rssFeed inbound.RSSFeed
 	err := xml.Unmarshal(data, &rssFeed)
 	if err != nil {
 		return nil, err
@@ -27,7 +28,7 @@ func (*XMLParser) ParseFeed(data []byte) (*models.RSSFeed, error) {
 	return &rssFeed, err
 }
 
-func (*XMLParser) ParseArticles(feed *models.RSSFeed) ([]models.Article, error) {
+func (*XMLParser) ParseArticles(feed *inbound.RSSFeed) ([]models.Article, error) {
 	articles := []models.Article{}
 	for _, item := range feed.Channel.Item {
 		article := models.Article{

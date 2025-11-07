@@ -1,6 +1,4 @@
-package models
-
-// xml parsing models
+package inbound
 
 type RSSFeed struct {
 	Channel struct {

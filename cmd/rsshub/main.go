@@ -8,8 +8,8 @@ import (
 	"log"
 	"net/http"
 	"os"
-	conn "rsshub/internal/adapters"
-	"rsshub/internal/domain/ports"
+	conn "rsshub/internal/adapters/outbound"
+	"rsshub/internal/application/ports"
 )
 
 func main() {
