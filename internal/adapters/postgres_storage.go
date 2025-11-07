@@ -1,13 +1,13 @@
 package adapters
 
-import "database/sql"
+import	"github.com/jackc/pgx/v5/pgxpool"
 
 type PostgresStorage struct {
-	db *sql.DB
+	pool *pgxpool.Pool
 }
 
-func NewPostgresStorage(db *sql.DB) *PostgresStorage{
+func NewPostgresStorage(pool *pgxpool.Pool) *PostgresStorage{
 	return &PostgresStorage{
-		db: db,
+		pool: pool,
 	}
 }
