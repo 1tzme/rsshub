@@ -1,0 +1,8 @@
+vendor/
+
+*.exe
+rsshub
+cmd/rsshub/rsshub
+
+.env
+config/.env
